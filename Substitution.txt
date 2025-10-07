@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Substitution Quiz</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f4f8;
+        color: #333;
+        padding: 20px;
+        margin: 0;
+    }
+    h1 {
+        text-align: center;
+        color: #4CAF50;
+        margin-bottom: 20px;
+    }
+    .question {
+        background: #fff;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+    .question input[type="number"] {
+        padding: 8px;
+        width: 80px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        margin-right: 10px;
+        font-size: 16px;
+    }
+    button {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s;
+    }
+    button:hover {
+        background-color: #45a049;
+    }
+    .feedback {
+        margin-top: 10px;
+        font-weight: bold;
+        font-size: 16px;
+        min-height: 20px;
+    }
+    .correct {
+        color: #fff;
+        background-color: #4CAF50;
+        padding: 5px 10px;
+        border-radius: 5px;
+        animation: flash 0.5s;
+        display: inline-block;
+    }
+    .wrong {
+        color: #fff;
+        background-color: #f44336;
+        padding: 5px 10px;
+        border-radius: 5px;
+        animation: shake 0.3s;
+        display: inline-block;
+    }
+    @keyframes flash {
+        0% { opacity: 0.5; }
+        50% { opacity: 1; }
+        100% { opacity: 0.8; }
+    }
+    @keyframes shake {
+        0% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        50% { transform: translateX(5px); }
+        75% { transform: translateX(-5px); }
+        100% { transform: translateX(0); }
+    }
+    #submitAll {
+        display: block;
+        margin: 20px auto;
+        font-size: 18px;
+        padding: 10px 25px;
+    }
+    #score {
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+        color: #4CAF50;
+        margin-top: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+        .question {
+            padding: 15px;
+        }
+        .question input[type="number"] {
+            width: 60px;
+            margin-bottom: 10px;
+        }
+        button {
+            margin-top: 5px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<h1>Interactive Substitution Quiz</h1>
+
+<!-- Questions -->
+<div class="question">
+    <p>1. y = 3x + 5, x = 4</p>
+    <input type="number" id="q1">
+    <button onclick="checkAnswer(1, 17)">Check Answer</button>
+    <div id="f1" class="feedback"></div>
+</div>
+
+<div class="question">
+    <p>2. A = l × w, l = 7, w = 3</p>
+    <input type="number" id="q2">
+    <button onclick="checkAnswer(2, 21)">Check Answer</button>
+    <div id="f2" class="feedback"></div>
+</div>
+
+<div class="question">
+    <p>3. P = 2(a + b), a = 5, b = 8</p>
+    <input type="number" id="q3">
+    <button onclick="checkAnswer(3, 26)">Check Answer</button>
+    <div id="f3" class="feedback"></div>
+</div>
+
+<div class="question">
+    <p>4. S = 5n - 4, n = 6</p>
+    <input type="number" id="q4">
+    <button onclick="checkAnswer(4, 26)">Check Answer</button>
+    <div id="f4" class="feedback"></div>
+</div>
+
+<div class="question">
+    <p>5. Q = x² + 2x + 1, x = 3</p>
+    <input type="number" id="q5">
+    <button onclick="checkAnswer(5, 16)">Check Answer</button>
+    <div id="f5" class="feedback"></div>
+</div>
+
+<div class="question">
+    <p>6. C = 10p - 7, p = 4</p>
+    <input type="number" id="q6">
+    <button onclick="checkAnswer(6, 33)">Check Answer</button>
+    <div id="f6" class="feedback"></div>
+</div>
+
+<div class="question">
+    <p>7. V = l × w × h, l = 3, w = 4, h = 5</p>
+    <input type="number" id="q7">
+    <button onclick="checkAnswer(7, 60)">Check Answer</button>
+    <div id="f7" class="feedback"></div>
+</div>
+
+<div class="question">
+    <p>8. y = 2x² - 3x + 1, x = 2</p>
+    <input type="number" id="q8">
+    <button onclick="checkAnswer(8, 3)">Check Answer</button>
+    <div id="f8" class="feedback"></div>
+</div>
+
+<div class="question">
+    <p>9. F = 3(a + b) - 2, a = 2, b = 5</p>
+    <input type="number" id="q9">
+    <button onclick="checkAnswer(9, 19)">Check Answer</button>
+    <div id="f9" class="feedback"></div>
+</div>
+
+<div class="question">
+    <p>10. M = 4x² - 5x + 6, x = 3</p>
+    <input type="number" id="q10">
+    <button onclick="checkAnswer(10, 21)">Check Answer</button>
+    <div id="f10" class="feedback"></div>
+</div>
+
+<button id="submitAll" onclick="submitAll()">Submit All & Get Score</button>
+<div id="score"></div>
+
+<script>
+function checkAnswer(question, correctAnswer) {
+    var userAnswer = document.getElementById('q' + question).value;
+    var feedback = document.getElementById('f' + question);
+    if (parseFloat(userAnswer) === correctAnswer) {
+        feedback.textContent = "Correct! 🎉";
+        feedback.className = "feedback correct";
+    } else {
+        feedback.textContent = "Incorrect. Try again!";
+        feedback.className = "feedback wrong";
+    }
+}
+
+function submitAll() {
+    let total = 10;
+    let score = 0;
+
+    const answers = [17,21,26,26,16,33,60,3,19,21];
+    
+    for (let i = 1; i <= total; i++) {
+        let userAnswer = parseFloat(document.getElementById('q' + i).value);
+        let feedback = document.getElementById('f' + i);
+        if (userAnswer === answers[i-1]) {
+            score++;
+            feedback.textContent = "Correct! 🎉";
+            feedback.className = "feedback correct";
+        } else {
+            feedback.textContent = "Incorrect!";
+            feedback.className = "feedback wrong";
+        }
+    }
+
+    document.getElementById('score').textContent = `Your Score: ${score} / ${total}`;
+}
+</script>
+
+</body>
+</html>
